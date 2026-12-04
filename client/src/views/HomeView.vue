@@ -5,6 +5,8 @@ import { graphql } from '../gql'
 import { useAuthStore } from '../stores/auth'
 import NoticeList from '../components/NoticeList.vue'
 import { formatDifficulty } from '../lib/format'
+import { guidePicture, heroPicture } from '../lib/images'
+import ResponsivePicture from '../components/ResponsivePicture.vue'
 
 // Startsidan: EN fråga som ber om exakt de fält mallen nedan visar (skuld 6).
 // M5: frågan skrivs i graphql(`…`) så att codegen ser den. Typen på svaret genereras ur schemat –
@@ -71,14 +73,13 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
        width/height ger proportionerna, så platsen är reserverad innan bilden kommit.
        fetchpriority="high": den här bilden före allt annat. Aldrig loading="lazy" på LCP-bilden. -->
   <section class="hero">
-    <img
-      class="hero-img"
-      src="/bilder/start.webp"
-      width="1200"
-      height="600"
-      alt=""
+    <ResponsivePicture
+      :picture="heroPicture"
+      sizes="(min-width: 1200px) 1200px, 100vw"
+      loading="eager"
       fetchpriority="high"
     />
+
     <h1>Hitta din nästa tur</h1>
     <p v-if="data">{{ data.guides.length }} guider i {{ data.regions.length }} landskap.</p>
   </section>
@@ -94,7 +95,10 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
     <h2>Populärast just nu</h2>
     <ul class="cards">
       <li v-for="g in data.popularGuides" :key="g.slug">
-        <img v-if="g.heroImage" :src="`/bilder/${g.heroImage}`" alt="" />
+        <ResponsivePicture
+          :picture="guidePicture(g.heroImage)"
+          sizes="(min-width: 1024px) 180px, 45vw"
+        />
         <RouterLink :to="`/guider/${g.slug}`">{{ g.title }}</RouterLink>
         <span class="muted"> {{ g.region }}</span>
       </li>
@@ -124,7 +128,7 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
 .hero {
   padding: 24px 0;
 }
-.hero-img {
+.hero :deep(img) {
   width: 100%;
   height: auto;
   border-radius: 6px;
@@ -137,10 +141,15 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
 }
-.cards img {
+.cards li {
+  min-width: 0;
+}
+.cards :deep(img) {
   width: 100%;
+  height: auto;
   border-radius: 4px;
   display: block;
+  aspect-ratio: 3/2;
 }
 .list {
   padding-left: 18px;
