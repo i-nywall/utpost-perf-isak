@@ -21,7 +21,7 @@
 | # | Vad vi ändrade | Siffran vi ville flytta | Före | Efter | PR |
 |---|---|---|---|---|---|
 | 1 | optimizerade bilder | bilder kB | 5261 kB i startsidan | 273 kB| (-95%) |
-| 2 | | | | | |
+| 2 | gzip compression i nginx | javascript kB, sifror ifrån en tur | 334 kB | 121 kB | (-64%) |
 | 3 | | | | | |
 
 ## Efter
@@ -30,9 +30,9 @@
 
 | Sida | LCP | CLS | JavaScript | Bilder | Totalt |
 |---|---|---|---|---|---|
-| Startsidan | 2,6 s (−10 %) | 0 | 213 kB (+1 %) | 23 kB (−100 %) | 273 kB (−95 %) |
-| En guide | 2,6 s (−13 %) | 0 | 211 kB (+1 %) | 7 kB (−99 %) | 231 kB (−82 %) |
-| En tur | 3,6 s (+3 %) | 0,01 | 334 kB | 0 kB | 350 kB |
+| Startsidan | 2 s (−31 %) | 0 | 82 kB (−61 %) | 23 kB (−100 %) | 141 kB (−97 %) |
+| En guide | 2 s (−33 %) | 0 | 81 kB (−61 %) | 7 kB (−99 %) | 100 kB (−92 %) |
+| En tur | 2,4 s (−31 %) | 0,01 | 121 kB (−64 %) | 0 kB | 132 kB (−62 %) |
 
 ## Budgeten
 
