@@ -20,13 +20,19 @@
 
 | # | Vad vi ändrade | Siffran vi ville flytta | Före | Efter | PR |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 | optimizerade bilder | bilder kB | 5261 kB i startsidan | 273 kB| (-95%) |
 | 2 | | | | | |
 | 3 | | | | | |
 
 ## Efter
 
 *Tabellen från den sista `npm run perf`, med procenten mot före-värdet.*
+
+| Sida | LCP | CLS | JavaScript | Bilder | Totalt |
+|---|---|---|---|---|---|
+| Startsidan | 2,6 s (−10 %) | 0 | 213 kB (+1 %) | 23 kB (−100 %) | 273 kB (−95 %) |
+| En guide | 2,6 s (−13 %) | 0 | 211 kB (+1 %) | 7 kB (−99 %) | 231 kB (−82 %) |
+| En tur | 3,6 s (+3 %) | 0,01 | 334 kB | 0 kB | 350 kB |
 
 ## Budgeten
 
