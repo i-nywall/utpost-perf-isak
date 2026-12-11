@@ -2,11 +2,13 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { imagetools } from 'vite-imagetools'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     vue(),
+    imagetools(),
   ],
   // Utveckling: klienten anropar /api och /graphql på sin egen adress (localhost:3001),
   // och dev-servern skickar vidare till API:et. Samma sak som nginx gör i containern.
