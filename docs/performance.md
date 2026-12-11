@@ -38,6 +38,14 @@
 
 *Vad som står i `lighthouserc.json` under `assert`, i ord: vilka gränser, och varför just de. Vilka är `error` (stoppar en merge) och vilka är `warn`? Länk till en pipelinekörning där budgeten sa nej.*
 
+Det är 4 saker som mäts
+1. Sidans totala vikt: Error vid en sida som väger mer än 300000 bytes. En sida som väger mycket tar längre tid att hämta ned och är därför långsamare.
+2. script size: Error när totalt antal script väger mer än 150000 bytes. En separat mätning från totalen som ser till att script inte kan ta upp mer än 50% av vår budget.
+3. layout shift: Error när det får ett score högre än 0.1, googles rekommendation. Ser till att innehåll inte hoppar omkring när sidan laddar.
+4. largest-contentful-paint: warning bara, när det tar mer än 2.5s innan det största på sidan ritas in. anledning till warning är för att den är beroende på miljön på ett sätt de andra inte är.
 ## Det vi lät vara
 
 *En eller två saker ni såg men inte lagade, och varför. En flaskhals man känner till och har valt att leva med är också ett beslut.*
+
+1. lcp: jag kan se att på home sidan så laddar navbar in nästan direkt medans det tar lite tid innan resten av sidan kommer. måste investigera varför det påverkar den statiska html också och inte bara bilder och content som behövs fetchas.
+2. CLS, mycket behöver refactoreras för att lättare supporta skeletons istället för "loading" paragrapher.
